@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  fitsSystemWindows is what keeps this off the status bar: targetSdk 35 makes
+  edge-to-edge mandatory on Android 15+, so nothing reserves that space for us.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?android:attr/colorBackground"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:id="@+id/home_page"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        style="@style/Widget.MacWinShare.Toolbar"
+        app:contentInsetStartWithNavigation="0dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/ic_brand_mark"
+                android:contentDescription="@string/app_mark" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="@string/app_name"
+                android:textAppearance="@style/TextAppearance.MacWinShare.Toolbar" />
+        </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:focusableInTouchMode="true"
+            android:descendantFocusability="beforeDescendants"
+            android:paddingTop="4dp"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingEnd="@dimen/screen_margin"
+            android:paddingBottom="28dp">
+
+            <!-- ===================== Status hero ===================== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_hero"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <View
+                        android:id="@+id/status_dot"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:background="@drawable/bg_dot"
+                        android:backgroundTint="@color/status_off" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/home_tagline"
+                        android:textAllCaps="true"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.1"
+                        android:textColor="@color/on_hero_muted" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/status_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/status_off"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/on_hero" />
+
+                <TextView
+                    android:id="@+id/status_detail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/status_off_detail"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="3sp"
+                    android:textColor="@color/on_hero_muted" />
+
+                <LinearLayout
+                    android:id="@+id/chip_row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/chip_devices"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_hero"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/on_hero" />
+
+                    <TextView
+                        android:id="@+id/chip_trusted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_pill_hero"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/on_hero" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/start_stop_button"
+                    style="@style/Widget.MacWinShare.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="@string/start_sharing"
+                    android:textColor="@color/hero_start"
+                    app:backgroundTint="@color/on_hero"
+                    app:icon="@drawable/ic_bolt"
+                    app:iconTint="@color/hero_start"
+                    app:rippleColor="#22000000" />
+            </LinearLayout>
+
+            <!-- ================== How it works ==================== -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MacWinShare.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_gap">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_tile"
+                            android:layout_height="@dimen/icon_tile"
+                            android:padding="9dp"
+                            android:background="@drawable/bg_icon_tile"
+                            android:backgroundTint="@color/status_live_container"
+                            android:src="@drawable/ic_check"
+                            app:tint="@color/status_live"
+                            android:contentDescription="@null" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/receiving_title"
+                            android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/receiving_body"
+                        android:textAppearance="@style/TextAppearance.MacWinShare.Body" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ==================== Tile hint ===================== -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MacWinShare.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_gap"
+                app:cardBackgroundColor="@color/primary_container"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_tile"
+                            android:layout_height="@dimen/icon_tile"
+                            android:padding="9dp"
+                            android:background="@drawable/bg_icon_tile"
+                            android:backgroundTint="@color/surface"
+                            android:src="@drawable/ic_bolt"
+                            app:tint="@color/primary"
+                            android:contentDescription="@null" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="14dp"
+                            android:text="@string/tile_hint_title"
+                            android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle"
+                            android:textColor="@color/on_primary_container" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/tile_hint_body"
+                        android:textAppearance="@style/TextAppearance.MacWinShare.Body"
+                        android:textColor="@color/on_primary_container" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/tile_help_button"
+                        style="@style/Widget.MacWinShare.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginStart="-8dp"
+                        android:text="@string/tile_hint_action"
+                        android:textColor="@color/on_primary_container" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ====================== Manage ====================== -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_gap"
+                android:layout_marginBottom="10dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:text="@string/section_manage"
+                android:textAppearance="@style/TextAppearance.MacWinShare.Section" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MacWinShare.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/nav_scan_qr"
+                        style="@style/NavRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/primary_container"
+                            android:src="@drawable/ic_qr"
+                            app:tint="@color/primary" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_scan_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_scan_subtitle"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/NavRowChevron" app:tint="@color/outline" />
+                    </LinearLayout>
+
+                    <View style="@style/NavDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/nav_pairing"
+                        style="@style/NavRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/primary_container"
+                            android:src="@drawable/ic_key"
+                            app:tint="@color/primary" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_pairing_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_pairing_subtitle"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/NavRowChevron" app:tint="@color/outline" />
+                    </LinearLayout>
+
+                    <View style="@style/NavDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/nav_devices"
+                        style="@style/NavRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/secondary_container"
+                            android:src="@drawable/ic_devices"
+                            app:tint="@color/secondary" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_devices_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:id="@+id/nav_devices_subtitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_devices_subtitle"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/NavRowChevron" app:tint="@color/outline" />
+                    </LinearLayout>
+
+                    <View style="@style/NavDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/nav_remote_control"
+                        style="@style/NavRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/primary_container"
+                            android:src="@drawable/ic_cursor"
+                            app:tint="@color/primary" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_remote_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:id="@+id/nav_remote_subtitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_remote_off"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/NavRowChevron" app:tint="@color/outline" />
+                    </LinearLayout>
+
+                    <View style="@style/NavDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/nav_terminal"
+                        style="@style/NavRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/status_live_container"
+                            android:src="@drawable/ic_terminal"
+                            app:tint="@color/status_live" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_terminal_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_terminal_subtitle"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/NavRowChevron" app:tint="@color/outline" />
+                    </LinearLayout>
+
+                    <View style="@style/NavDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/nav_send"
+                        style="@style/NavRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/status_waiting_container"
+                            android:src="@drawable/ic_send"
+                            app:tint="@color/status_waiting" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_send_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_send_subtitle"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/NavRowChevron" app:tint="@color/outline" />
+                    </LinearLayout>
+
+                    <View style="@style/NavDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/nav_settings"
+                        style="@style/NavRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/surface_variant"
+                            android:src="@drawable/ic_settings"
+                            app:tint="@color/on_surface_variant" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_settings_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nav_settings_subtitle"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/NavRowChevron" app:tint="@color/outline" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/device_footer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center"
+                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</LinearLayout>

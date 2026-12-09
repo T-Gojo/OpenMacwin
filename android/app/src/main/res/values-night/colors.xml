@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#A5B4FC</color>
+    <color name="on_primary">#1F1B57</color>
+    <color name="primary_container">#332F87</color>
+    <color name="on_primary_container">#E0E7FF</color>
+
+    <color name="secondary">#67E8F9</color>
+    <color name="on_secondary">#08343F</color>
+    <color name="secondary_container">#155E75</color>
+    <color name="on_secondary_container">#CFFAFE</color>
+
+    <color name="background">#0B0B11</color>
+    <color name="on_background">#EBEBF2</color>
+    <color name="surface">#15151D</color>
+    <color name="on_surface">#EBEBF2</color>
+    <color name="surface_variant">#252531</color>
+    <color name="on_surface_variant">#B6B6C6</color>
+    <color name="surface_container">#1D1D27</color>
+
+    <color name="outline">#3E3E51</color>
+    <color name="outline_variant">#2A2A36</color>
+
+    <color name="error">#F2B8B5</color>
+    <color name="on_error">#601410</color>
+    <color name="error_container">#8C1D18</color>
+    <color name="on_error_container">#F9DEDC</color>
+
+    <color name="status_live">#4ADE80</color>
+    <color name="status_live_container">#14351F</color>
+    <color name="status_waiting">#FBBF24</color>
+    <color name="status_waiting_container">#3A2A08</color>
+    <color name="status_off">#8A8A9A</color>
+    <color name="status_off_container">#242430</color>
+
+    <color name="hero_start">#3B32C4</color>
+    <color name="hero_end">#5B21B6</color>
+    <color name="on_hero">#FFFFFF</color>
+    <color name="on_hero_muted">#C6C0EF</color>
+</resources>

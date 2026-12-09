@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# Android
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+
+# Windows build output (packaging/windows/build.ps1, PyInstaller, Inno Setup)
+build/
+dist/
+.venv-build/
+packaging/windows/*.tmp
+.DS_Store

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar & Quick Settings tile glyph: crisp white A1 Dual Bridge silhouette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108"
+    android:tint="#FFFFFF">
+
+    <path
+        android:pathData="M20,22 H49 A6,6 0 0,1 55,28 V48 A6,6 0 0,1 49,54 H20 A6,6 0 0,1 14,48 V28 A6,6 0 0,1 20,22 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6.4" />
+
+    <path
+        android:pathData="M54,38 H88 A6.5,6.5 0 0,1 94.5,44.5 V66.5 A6.5,6.5 0 0,1 88,73 H54 A6.5,6.5 0 0,1 47.5,66.5 V44.5 A6.5,6.5 0 0,1 54,38 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6.4" />
+
+    <path
+        android:pathData="M36,40 H60 M60,40 L52,32 M60,40 L52,48"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:pathData="M61,84 H81"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6.4"
+        android:strokeLineCap="round" />
+</vector>

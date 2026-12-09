@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      windowLightNavigationBar landed in API 27; without it a transparent
+      navigation bar in the light scheme would draw white icons on white.
+    -->
+    <style name="Theme.MacWinShare" parent="Theme.MacWinShare.Base">
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+    </style>
+</resources>

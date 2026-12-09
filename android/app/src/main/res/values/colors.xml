@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Light palette. The night variant in values-night/colors.xml redefines the
+  same names, so the theme itself needs no day/night split.
+-->
+<resources>
+    <!-- Brand, fixed across both schemes (used by the launcher icon gradient). -->
+    <color name="brand_indigo">#6366F1</color>
+    <color name="brand_indigo_deep">#4F46E5</color>
+    <color name="brand_violet">#7C3AED</color>
+
+    <color name="primary">#4F46E5</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#E0E7FF</color>
+    <color name="on_primary_container">#252169</color>
+
+    <color name="secondary">#0E7490</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#CFFAFE</color>
+    <color name="on_secondary_container">#0A3D4C</color>
+
+    <color name="background">#F5F5FA</color>
+    <color name="on_background">#14141C</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="on_surface">#14141C</color>
+    <color name="surface_variant">#EBEBF3</color>
+    <color name="on_surface_variant">#4C4C5E</color>
+    <color name="surface_container">#F0F0F7</color>
+
+    <color name="outline">#C4C4D2</color>
+    <color name="outline_variant">#E2E2EC</color>
+
+    <color name="error">#B3261E</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="error_container">#F9DEDC</color>
+    <color name="on_error_container">#410E0B</color>
+
+    <!-- Semantic status colours for the connection indicator. -->
+    <color name="status_live">#15803D</color>
+    <color name="status_live_container">#DCFCE7</color>
+    <color name="status_waiting">#B45309</color>
+    <color name="status_waiting_container">#FEF3C7</color>
+    <color name="status_off">#6B7280</color>
+    <color name="status_off_container">#E9EAEE</color>
+
+    <!-- Hero card gradient. -->
+    <color name="hero_start">#4F46E5</color>
+    <color name="hero_end">#7C3AED</color>
+    <color name="on_hero">#FFFFFF</color>
+    <color name="on_hero_muted">#D7D3F7</color>
+</resources>

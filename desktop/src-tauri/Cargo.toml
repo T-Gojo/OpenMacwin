@@ -1,0 +1,47 @@
+[package]
+name = "macwinshare-desktop"
+version = "0.2.0"
+description = "MacWinShare's menu bar: the clipboard daemon's status, its settings and the phone pairing code"
+edition = "2021"
+
+[lib]
+# The _lib suffix keeps the lib name distinct from the bin on Windows
+# (rust-lang/cargo#8519).
+name = "macwinshare_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = ["tray-icon", "image-png", "macos-private-api"] }
+tauri-plugin-autostart = "2.5"
+tauri-plugin-single-instance = "2.4"
+tauri-plugin-log = "2.10"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.47", features = ["time"] }
+dirs = "6"
+qrcode = { version = "0.14.1", default-features = false, features = ["svg"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# SF Symbols on the menu bar menu. Same versions tray-icon and muda already use.
+objc2 = "0.6.5"
+block2 = "0.6.2"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSNotification", "NSOperation", "NSString", "block2"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSMenu", "NSMenuItem", "NSImage"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+# Proc macros and build scripts must stay unstripped (Xcode 27's strip breaks them).
+[profile.release.build-override]
+strip = false

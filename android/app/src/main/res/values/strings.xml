@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenMacwin</string>
+
+    <!-- ============================== Home ============================== -->
+    <string name="home_tagline">Shared clipboard</string>
+    <string name="status_off">Sharing is off</string>
+    <string name="status_starting">Starting…</string>
+    <string name="status_stopping">Stopping…</string>
+    <string name="status_waiting">Looking for your computer…</string>
+    <string name="status_live">Clipboard is shared</string>
+    <string name="status_off_detail">Turn on sharing to sync your clipboard with your Mac and PC.</string>
+    <string name="status_waiting_detail">Make sure MacWin Share is running on your computer and both devices are on the same Wi‑Fi.</string>
+    <string name="start_sharing">Turn on sharing</string>
+    <string name="stop_sharing">Turn off sharing</string>
+
+    <string name="chip_devices_one">1 device</string>
+    <string name="chip_devices_other">%1$d devices</string>
+    <string name="chip_trusted">%1$d paired</string>
+
+    <string name="tile_hint_title">Send with one tap</string>
+    <string name="tile_hint_body">Android only lets an app read the clipboard while it is on screen, so sending needs a single tap. Add the <b>Send clipboard</b> tile to your Quick Settings and you never have to open this app.</string>
+    <string name="tile_hint_action">How to add the tile</string>
+
+    <string name="receiving_title">Receiving is automatic</string>
+    <string name="receiving_body">Anything you copy on your computer lands on this phone’s clipboard on its own — text and images, app closed or open.</string>
+
+    <string name="section_manage">Manage</string>
+    <string name="nav_pairing_title">Pairing code</string>
+    <string name="nav_pairing_subtitle">Link this phone to your Mac or PC</string>
+    <string name="nav_devices_title">Devices</string>
+    <string name="nav_devices_subtitle">Approve or remove computers</string>
+    <string name="nav_send_title">Send something</string>
+    <string name="nav_send_subtitle">Push text or files to your computer</string>
+    <string name="nav_settings_title">Settings</string>
+    <string name="nav_settings_subtitle">What syncs, and how much</string>
+
+    <!-- ============================ Pairing ============================= -->
+    <string name="pairing_title">Pairing code</string>
+    <string name="pairing_your_code">Your code</string>
+    <string name="pairing_code_help">Every device in the group shares one code. Enter this on your computer, or paste your computer’s code below.</string>
+    <string name="pairing_fingerprint">Fingerprint</string>
+    <string name="pairing_fingerprint_help">All paired devices must show this same fingerprint.</string>
+    <string name="copy_secret">Copy code</string>
+    <string name="new_secret">New code</string>
+    <string name="pairing_join_title">Join an existing group</string>
+    <string name="pairing_join_help">Paste the code shown by <tt>mws pair</tt> on your Mac or PC.</string>
+    <string name="pairing_join_hint">XXXXX-XXXXX-XXXXX-XXXXX</string>
+    <string name="pairing_join_action">Use this code</string>
+    <string name="pairing_regen_title">Generate a new code?</string>
+    <string name="pairing_regen_message">This phone will leave the current group. Your Mac and PC keep the old code, so they will stop syncing with it until you pair them again.</string>
+    <string name="pairing_regen_confirm">Generate</string>
+    <string name="cancel">Cancel</string>
+    <string name="pairing_saved">Code saved. Check the fingerprint matches, then turn on sharing.</string>
+    <string name="pairing_secret_copied">Code copied</string>
+    <string name="pairing_updated">New code generated</string>
+    <string name="pairing_empty_error">Enter a pairing code</string>
+
+    <!-- ============================ Devices ============================= -->
+    <string name="devices_title">Devices</string>
+    <string name="devices_section_found">On this network</string>
+    <string name="devices_empty_title">No computers found yet</string>
+    <string name="devices_empty_body">Start MacWin Share on your Mac or PC and keep both devices on the same Wi‑Fi network.</string>
+    <string name="devices_trusted">Paired</string>
+    <string name="devices_approve">Pair</string>
+    <string name="devices_revoke">Unpair</string>
+    <string name="devices_manual_title">Add by address</string>
+    <string name="devices_manual_help">Use this when discovery is blocked — a VPN, or a network that drops broadcasts.</string>
+    <string name="devices_host_hint">IP address</string>
+    <string name="devices_port_hint">Port</string>
+    <string name="devices_add">Add device</string>
+    <string name="refresh">Refresh</string>
+
+    <!-- ============================ Settings ============================ -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_what">What to sync</string>
+    <string name="settings_text_title">Text</string>
+    <string name="settings_text_subtitle">Copied text and links</string>
+    <string name="settings_images_title">Images</string>
+    <string name="settings_images_subtitle">Screenshots and copied pictures</string>
+    <string name="settings_files_title">Files</string>
+    <string name="settings_files_subtitle">Always asks before saving to Downloads</string>
+    <string name="settings_section_direction">Direction</string>
+    <string name="settings_receive_title">Receive</string>
+    <string name="settings_receive_subtitle">Accept clipboard from your computer</string>
+    <string name="settings_send_title">Send</string>
+    <string name="settings_send_subtitle">Allow this phone to push its clipboard out</string>
+    <string name="settings_section_limits">Limits</string>
+    <string name="settings_payload_title">Largest item</string>
+    <string name="settings_payload_help">Anything bigger is refused instead of stalling the link. 1–1024 MB.</string>
+    <string name="settings_payload_hint">Megabytes</string>
+    <string name="settings_payload_error">Enter a size between 1 and 1024 MB</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_saved">Settings saved</string>
+    <string name="settings_device_section">This device</string>
+
+    <!-- ============================== Share ============================= -->
+    <string name="share_title">Send</string>
+    <string name="share_text_label">Text</string>
+    <string name="share_text_hint">Type or paste something to send</string>
+    <string name="share_files_label">Files</string>
+    <string name="share_pick_files">Choose files</string>
+    <string name="share_no_files">No files chosen</string>
+    <string name="share_send">Send</string>
+    <string name="share_clear">Clear</string>
+    <string name="share_remove_file">Remove</string>
+    <string name="share_not_running">Turn on sharing first</string>
+    <string name="share_no_peers">No computer connected</string>
+    <string name="share_nothing">Nothing to send</string>
+    <string name="share_sent">Sent</string>
+
+    <!-- ============================= Generic ============================ -->
+    <string name="back">Back</string>
+    <string name="app_mark">OpenMacwin</string>
+    <string name="qs_tile_label">Send clipboard</string>
+    <string name="nav_devices_found">%1$d found · %2$d paired</string>
+
+    <plurals name="status_live_detail">
+        <item quantity="one">Linked to 1 computer. Copy there and it appears here on its own.</item>
+        <item quantity="other">Linked to %1$d computers. Copy on any of them and it appears here on its own.</item>
+    </plurals>
+
+    <string name="tile_help_title">Add the tile</string>
+    <string name="tile_help_body">1. Swipe down twice to open Quick Settings.\n2. Tap the pencil or ✎ Edit button.\n3. Find <b>Send clipboard</b> in the list of available tiles and drag it up into your active tiles.\n\nAfter that, sending is: swipe down, tap the tile. The app never opens.</string>
+
+    <string name="notifications_denied">Sync still works, but you will not see arrival notifications.</string>
+    <!-- Devices, validation and status detail -->
+    <string name="devices_host_error">Enter an IP address</string>
+    <string name="devices_port_error">Port must be 1–65535</string>
+    <string name="devices_added">Device added</string>
+    <string name="devices_trusted_at">Paired · %1$s:%2$d</string>
+
+    <!-- Share sheet -->
+    <string name="share_too_many">Too many files (max 100)</string>
+    <string name="share_text_too_large">Text is too large to send</string>
+    <string name="share_content_only">Only content:// files can be sent</string>
+    <string name="share_cannot_access">Cannot access file: %1$s</string>
+    <string name="share_unknown_type">Unknown type</string>
+
+    <!-- Settings -->
+    <string name="settings_device_label_name">Name</string>
+    <string name="settings_device_label_id">Device ID</string>
+    <string name="settings_device_label_fingerprint">Fingerprint</string>
+    <string name="settings_device_label_port">Port</string>
+
+    <!-- Battery optimisation prompt -->
+    <string name="battery_title">Keep sharing alive</string>
+    <string name="battery_body">Android\'s battery saver pauses apps in the background, which drops the link to your computer. Allow MacWin Share to run unrestricted so clips arrive instantly, even with the screen off.</string>
+    <string name="battery_allow">Allow</string>
+    <string name="battery_later">Not now</string>
+
+    <!-- Automatic clipboard sending -->
+    <string name="settings_section_auto">Automatic sending</string>
+    <string name="settings_auto_title">Send copies to your computer automatically</string>
+    <string name="settings_auto_on">On. Anything you copy on this phone goes to your computer.</string>
+    <string name="settings_auto_legacy">On. This Android version allows it without extra setup.</string>
+    <string name="settings_auto_needs">Android 10+ only lets the app on screen read the clipboard. To send copies automatically, finish these one-time steps:\n\n%1$s Allow display over other apps\n%2$s Run this once from your computer, with the phone connected over USB or wireless debugging:\nadb shell pm grant %3$s android.permission.READ_LOGS\n\nThen reopen the app and tap Allow if Android asks about device logs. Until then, use the Send clipboard button in the notification.</string>
+    <string name="settings_auto_detector">No accessibility permission is needed. Only if copies still are not sent on their own (a phone with no other app watching the clipboard), turn on MacWin Share copy detection in Settings → Accessibility as a fallback.</string>
+    <string name="copy_detector_label">MacWin Share copy detection</string>
+    <string name="copy_detector_description">Notices when you copy something, by watching for Android\'s \"copied\" pop-up, so MacWin Share can send it to your computer. It reads nothing else on screen.</string>
+    <string name="settings_auto_overlay">Allow display over other apps</string>
+    <string name="settings_auto_adb">Copy adb command</string>
+    <string name="settings_auto_copied">Command copied</string>
+    <!-- Pairing by QR code (docs/PAIRING.md). -->
+    <string name="nav_scan_title">Scan QR code</string>
+    <string name="nav_scan_subtitle">Pair with an OpenMacwin pairing QR code</string>
+    <string name="scan_prompt">Point the camera at the OpenMacwin pairing QR code</string>
+    <string name="pair_done">Paired with %1$s</string>
+    <string name="pair_link_invalid">That is not an OpenMacwin pairing code</string>
+    <string name="pairing_scan_button">Scan QR code</string>
+
+    <!-- Mac -> Android remote cursor & keyboard control -->
+    <string name="remote_control_label">OpenMacwin cursor &amp; keyboard</string>
+    <string name="remote_control_description">Lets your paired Mac move a cursor, tap, scroll, and type on this phone over local Wi-Fi. Optional and off by default.</string>
+    <string name="nav_remote_title">Mac cursor &amp; keyboard</string>
+    <string name="nav_remote_on">Active · %1$d×%2$d · push Mac pointer to this phone\'s edge</string>
+    <string name="nav_remote_off">Off · enable in Accessibility to control phone from Mac</string>
+
+    <!-- Android Terminal & SSH -->
+    <string name="nav_terminal_title">Terminal &amp; SSH</string>
+    <string name="nav_terminal_subtitle">On-device shell &amp; Termux SSH setup</string>
+    <string name="terminal_title">Terminal &amp; SSH</string>
+    <string name="terminal_copy_ssh">Copy SSH setup</string>
+    <string name="terminal_hint">Enter shell command (uname -a, ip addr, df -h…)</string>
+    <string name="terminal_run">Run</string>
+</resources>

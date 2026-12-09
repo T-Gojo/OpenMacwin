@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?android:attr/colorBackground"
+    android:fitsSystemWindows="true">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.MacWinShare.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationContentDescription="@string/back"
+        app:title="@string/settings_title" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:focusableInTouchMode="true"
+            android:descendantFocusability="beforeDescendants"
+            android:paddingTop="4dp"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingEnd="@dimen/screen_margin"
+            android:paddingBottom="28dp">
+
+            <!-- ===================== What to sync ==================== -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:paddingStart="4dp"
+                android:text="@string/settings_section_what"
+                android:textAppearance="@style/TextAppearance.MacWinShare.Section" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MacWinShare.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout style="@style/SwitchRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/primary_container"
+                            android:src="@drawable/ic_text"
+                            app:tint="@color/primary" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_text_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_text_subtitle"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <View style="@style/NavDivider" />
+
+                    <LinearLayout style="@style/SwitchRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/secondary_container"
+                            android:src="@drawable/ic_image"
+                            app:tint="@color/secondary" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_images_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_images_subtitle"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_images"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <View style="@style/NavDivider" />
+
+                    <LinearLayout style="@style/SwitchRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/status_waiting_container"
+                            android:src="@drawable/ic_file"
+                            app:tint="@color/status_waiting" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_files_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_files_subtitle"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_files"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ====================== Direction ====================== -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_gap"
+                android:layout_marginBottom="10dp"
+                android:paddingStart="4dp"
+                android:text="@string/settings_section_direction"
+                android:textAppearance="@style/TextAppearance.MacWinShare.Section" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MacWinShare.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout style="@style/SwitchRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/status_live_container"
+                            android:src="@drawable/ic_check"
+                            app:tint="@color/status_live" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_receive_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_receive_subtitle"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_receive"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <View style="@style/NavDivider" />
+
+                    <LinearLayout style="@style/SwitchRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            style="@style/NavRowIcon"
+                            android:backgroundTint="@color/primary_container"
+                            android:src="@drawable/ic_send"
+                            app:tint="@color/primary" />
+
+                        <LinearLayout style="@style/NavRowText">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_send_title"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_send_subtitle"
+                                android:textAppearance="@style/TextAppearance.MacWinShare.Caption" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_send"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ================ Automatic sending ==================== -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_gap"
+                android:layout_marginBottom="10dp"
+                android:paddingStart="4dp"
+                android:text="@string/settings_section_auto"
+                android:textAppearance="@style/TextAppearance.MacWinShare.Section" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MacWinShare.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_auto_title"
+                        android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+
+                    <TextView
+                        android:id="@+id/auto_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textAppearance="@style/TextAppearance.MacWinShare.Body" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/auto_overlay_button"
+                        style="@style/Widget.MacWinShare.Button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/settings_auto_overlay" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/auto_adb_button"
+                        style="@style/Widget.MacWinShare.Button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/settings_auto_adb" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ======================= Limits ======================== -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_gap"
+                android:layout_marginBottom="10dp"
+                android:paddingStart="4dp"
+                android:text="@string/settings_section_limits"
+                android:textAppearance="@style/TextAppearance.MacWinShare.Section" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MacWinShare.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_payload_title"
+                        android:textAppearance="@style/TextAppearance.MacWinShare.CardTitle" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/settings_payload_help"
+                        android:textAppearance="@style/TextAppearance.MacWinShare.Body" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/payload_field"
+                        style="@style/Widget.MacWinShare.TextField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:hint="@string/settings_payload_hint"
+                        app:suffixText="MB">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/payload_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:maxLines="1"
+                            android:importantForAutofill="no"
+                            android:autofillHints="" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ===================== This device ===================== -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_gap"
+                android:layout_marginBottom="10dp"
+                android:paddingStart="4dp"
+                android:text="@string/settings_device_section"
+                android:textAppearance="@style/TextAppearance.MacWinShare.Section" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MacWinShare.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/device_info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/card_padding"
+                    android:textAppearance="@style/TextAppearance.MacWinShare.Caption"
+                    android:fontFamily="monospace"
+                    android:lineSpacingExtra="4sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/save_button"
+                style="@style/Widget.MacWinShare.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_gap"
+                android:text="@string/settings_save"
+                app:icon="@drawable/ic_check" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

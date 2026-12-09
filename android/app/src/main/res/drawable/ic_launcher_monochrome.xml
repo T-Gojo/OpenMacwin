@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome A1 Dual Bridge icon for Android 13+ themed launcher icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:pathData="M30.5,33 H48.5 A4.5,4.5 0 0,1 53,37.5 V50.5 A4.5,4.5 0 0,1 48.5,55 H30.5 A4.5,4.5 0 0,1 26,50.5 V37.5 A4.5,4.5 0 0,1 30.5,33 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.6" />
+
+    <path
+        android:pathData="M52.8,42.5 H75.2 A4.8,4.8 0 0,1 80,47.3 V61.7 A4.8,4.8 0 0,1 75.2,66.5 H52.8 A4.8,4.8 0 0,1 48,61.7 V47.3 A4.8,4.8 0 0,1 52.8,42.5 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.8" />
+
+    <path
+        android:pathData="M41.5,44 H56 M56,44 L50.8,38.8 M56,44 L50.8,49.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:pathData="M57.5,72.5 H70.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round" />
+</vector>

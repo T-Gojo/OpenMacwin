@@ -1,0 +1,214 @@
+/*
+ * Mac Glass design system for macOS (`<html data-style="glass">`).
+ *
+ * - Native window carries Effect::Sidebar vibrancy (`data-vibrancy="on"` once active;
+ *   solid `--mac-frame` grey fallback when unavailable or under Reduce Transparency).
+ * - Sidebar and 52 px top toolbar strip sit directly on the vibrancy material (transparent, no borders).
+ * - Below the topbar, `<main>` floats inside one solid 10 px rounded content card inset 8 px from
+ *   the right and bottom edges with a 0.5 px specular rim (`--mac-card-edge`).
+ * - Source-list sidebar rows use primary text, indigo accent icons (`#5856d6` / `#5e5ce6`),
+ *   sentence-case 11 px section labels, and translucent grey selection (`--mac-fill-strong`).
+ */
+
+:root[data-style="glass"] {
+  --mac-frame: #e6e6e9;
+  --mac-fill: rgb(0 0 0 / 0.05);
+  --mac-fill-strong: rgb(0 0 0 / 0.085);
+  --mac-separator: rgb(0 0 0 / 0.1);
+  --mac-menu: rgb(246 246 248 / 0.86);
+  --mac-segment-on: #ffffff;
+  --mac-card-edge: 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.06);
+
+  --ground: var(--mac-frame);
+  --surface: #ffffff;
+  --raised: rgb(0 0 0 / 0.03);
+  --subtle: var(--mac-fill);
+  --active: var(--mac-fill-strong);
+  --border: rgb(0 0 0 / 0.1);
+  --control: rgb(0 0 0 / 0.18);
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --accent: #5856d6;
+  --accent-soft: rgb(88 86 214 / 0.13);
+  --segment-bg: var(--mac-fill);
+  --segment-on: var(--mac-segment-on);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-style="glass"]:not([data-theme="light"]) {
+    --mac-frame: #2b2b2e;
+    --mac-fill: rgb(255 255 255 / 0.07);
+    --mac-fill-strong: rgb(255 255 255 / 0.11);
+    --mac-separator: rgb(255 255 255 / 0.1);
+    --mac-menu: rgb(40 40 43 / 0.86);
+    --mac-segment-on: rgb(255 255 255 / 0.18);
+    --mac-card-edge: 0 0 0 0.5px rgb(255 255 255 / 0.09), 0 1px 3px rgb(0 0 0 / 0.3);
+
+    --ground: var(--mac-frame);
+    --surface: #1e1e20;
+    --raised: #28282b;
+    --subtle: var(--mac-fill);
+    --active: var(--mac-fill-strong);
+    --border: rgb(255 255 255 / 0.09);
+    --control: rgb(255 255 255 / 0.2);
+    --text: #f5f5f7;
+    --muted: #98989f;
+    --accent: #5e5ce6;
+    --accent-soft: rgb(94 92 230 / 0.24);
+    --segment-bg: var(--mac-fill);
+    --segment-on: var(--mac-segment-on);
+  }
+}
+
+:root[data-style="glass"][data-theme="dark"],
+:root[data-style="glass"][data-theme="black"] {
+  --mac-frame: #2b2b2e;
+  --mac-fill: rgb(255 255 255 / 0.07);
+  --mac-fill-strong: rgb(255 255 255 / 0.11);
+  --mac-separator: rgb(255 255 255 / 0.1);
+  --mac-menu: rgb(40 40 43 / 0.86);
+  --mac-segment-on: rgb(255 255 255 / 0.18);
+  --mac-card-edge: 0 0 0 0.5px rgb(255 255 255 / 0.09), 0 1px 3px rgb(0 0 0 / 0.3);
+
+  --ground: var(--mac-frame);
+  --surface: #1e1e20;
+  --raised: #28282b;
+  --subtle: var(--mac-fill);
+  --active: var(--mac-fill-strong);
+  --border: rgb(255 255 255 / 0.09);
+  --control: rgb(255 255 255 / 0.2);
+  --text: #f5f5f7;
+  --muted: #98989f;
+  --accent: #5e5ce6;
+  --accent-soft: rgb(94 92 230 / 0.24);
+  --segment-bg: var(--mac-fill);
+  --segment-on: var(--mac-segment-on);
+}
+
+:root[data-style="glass"][data-theme="black"] {
+  --surface: #000000;
+  --raised: #161618;
+}
+
+/* ---- Vibrancy window frame ----------------------------------------------- */
+
+:root[data-style="glass"],
+:root[data-style="glass"] body,
+:root[data-style="glass"] .app-shell {
+  background: var(--mac-frame);
+}
+
+:root[data-style="glass"][data-vibrancy="on"],
+:root[data-style="glass"][data-vibrancy="on"] body,
+:root[data-style="glass"][data-vibrancy="on"] .app-shell {
+  background: transparent;
+}
+
+/* ---- Source-list sidebar on vibrancy material ---------------------------- */
+
+:root[data-style="glass"] .sidebar {
+  background: transparent;
+  border-right: 0;
+}
+
+:root[data-style="glass"] .titlebar-spacer {
+  height: 52px;
+}
+
+:root[data-style="glass"] .sidebar-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+:root[data-style="glass"] .nav-item {
+  border-radius: 7px;
+  padding: 6px 10px;
+  color: var(--text);
+}
+
+:root[data-style="glass"] .nav-item > svg {
+  color: var(--accent);
+}
+
+:root[data-style="glass"] .nav-item:hover {
+  background: var(--mac-fill);
+}
+
+:root[data-style="glass"] .nav-item.selected {
+  background: var(--mac-fill-strong);
+  color: var(--text);
+}
+
+:root[data-style="glass"] .sidebar-phone {
+  border-bottom-color: var(--mac-separator);
+}
+
+/* ---- 52 px Topbar & Floating 10 px Content Card -------------------------- */
+
+:root[data-style="glass"] .workspace {
+  background: transparent;
+  padding: 0;
+}
+
+:root[data-style="glass"] .toolbar {
+  min-height: 52px;
+  padding: 0 14px 0 6px;
+  background: transparent;
+  border-bottom: 0;
+}
+
+:root[data-style="glass"] .toolbar-toggle {
+  border: 0;
+  border-radius: 7px;
+  background: var(--mac-fill);
+  color: var(--text);
+}
+
+:root[data-style="glass"] .toolbar-toggle.on {
+  background: var(--mac-fill-strong);
+}
+
+:root[data-style="glass"] .toolbar-toggle > svg {
+  color: var(--accent);
+}
+
+:root[data-style="glass"] main {
+  margin: 0 8px 8px 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--mac-card-edge);
+}
+
+@media (max-width: 560px) {
+  :root[data-style="glass"] main {
+    margin: 0 8px 8px 8px;
+  }
+}
+
+/* ---- Frosted Popovers, Modals & Toasts ----------------------------------- */
+
+:root[data-style="glass"] .modal-card,
+:root[data-style="glass"] .notice.result {
+  background: var(--mac-menu);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: 0 0 0 0.5px var(--mac-separator), 0 16px 40px rgb(0 0 0 / 0.28);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-style="glass"][data-vibrancy="on"],
+  :root[data-style="glass"][data-vibrancy="on"] body,
+  :root[data-style="glass"][data-vibrancy="on"] .app-shell {
+    background: var(--mac-frame);
+  }
+  :root[data-style="glass"] .modal-card,
+  :root[data-style="glass"] .notice.result {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

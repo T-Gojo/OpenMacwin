@@ -1,0 +1,21 @@
+# Required: authenticated encryption for everything on the wire.
+cryptography>=41.0
+
+# Recommended: faster and broader image handling. Without it MacWinShare falls
+# back to a built-in PNG codec that covers ordinary clipboard screenshots.
+Pillow>=10.0
+
+# macOS also needs PyObjC for images and files (text works without it):
+#   python3 -m pip install pyobjc-framework-Cocoa
+# The macOS installer does this for you.
+#
+# Driving a Windows machine's keyboard and mouse from the Mac additionally needs
+# Quartz, for the event tap that captures input:
+#   python3 -m pip install pyobjc-framework-Quartz
+# Windows needs nothing extra: input is injected through SendInput in ctypes.
+
+# Linux needs a clipboard helper, which is a system package rather than a Python
+# one. Install whichever matches your session:
+#   Wayland:  wl-clipboard      (provides wl-copy / wl-paste)
+#   X11:      xclip             (xsel also works, but carries text only)
+# The Linux installer checks for these and tells you what is missing.

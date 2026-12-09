@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Staging area for images handed to the clipboard as content URIs. -->
+    <cache-path name="clip_images" path="clip_images/" />
+</paths>

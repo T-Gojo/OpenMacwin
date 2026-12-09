@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SystemUI only: the service watches for the clipboard overlay and nothing
+     else. See CopyDetectorService.
+
+     canRetrieveWindowContent is false and flagRetrieveInteractiveWindows is
+     absent on purpose: banking and finance apps treat any third-party service
+     that declares those capabilities as a screen-scraping risk and will refuse
+     to run. The copy detector does NOT need to read window content - it only
+     needs to see the TYPE_WINDOW_STATE_CHANGED event that SystemUI fires when
+     the clipboard overlay appears, plus TYPE_WINDOW_CONTENT_CHANGED for
+     re-announces. The event's own className and text fields are enough to
+     detect the overlay without inspecting the view tree. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeWindowsChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/copy_detector_description"
+    android:notificationTimeout="100"
+    android:packageNames="com.android.systemui" />
